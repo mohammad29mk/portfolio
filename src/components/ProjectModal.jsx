@@ -206,7 +206,7 @@ const ProjectModal = ({ project, onClose }) => {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--color-accent)] text-black font-semibold text-sm hover:brightness-110 transition-all shadow-[0_0_20px_rgba(0, 229, 153,0.3)]"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--color-accent)] text-black font-semibold text-sm hover:brightness-110 transition-all shadow-[0_0_20px_rgba(0,229,153,0.3)]"
             >
               <span>Visit Live Website</span>
               <ExternalLink size={16} />

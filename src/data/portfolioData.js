@@ -152,28 +152,34 @@ export const portfolioData = {
 
   // Real production projects will be added here by Mohammad
   projects: [
-    /* Example project template for adding your projects later:
     {
-      id: "project-1",
-      title: "Project Title",
-      subTitle: "Full Stack MERN • Description",
-      category: "Web Application",
-      image: "/projects/project1-thumb.png",
+      id: "personal-portfolio",
+      title: "Personal Portfolio",
+      subTitle: "Creative Portfolio • React, Tailwind CSS, Framer Motion & Lenis",
+      category: "Creative Portfolio",
+      appTypes: ["Web App", "Cinematic UI"],
+      industry: "Design & Tech",
+      location: "Gujarat, India",
+      image: "/projects/portfolio-hero.jpg",
       gallery: [
-        "/projects/project1-thumb.png"
+        "/projects/portfolio-hero.jpg",
+        "/projects/portfolio-about.jpg",
+        "/projects/portfolio-experience.jpg"
       ],
-      tags: ["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
-      badges: ["Full Stack", "Production"],
-      description: "Brief summary of the project.",
-      fullDescription: "Detailed case study description of the application.",
-      challenge: "Key challenge faced during development.",
-      solution: "Architectural solution implemented.",
+      tags: ["React", "Tailwind CSS", "Framer Motion", "Lenis", "Matter.js"],
+      badges: ["Interactive UI", "Production"],
+      description:
+        "A premium, highly interactive personal portfolio website designed to showcase my skills, experience, and architecture as a MERN Stack Developer. Features physics-based skills, Lenis smooth scrolling, and custom emerald neon aesthetics.",
+      fullDescription:
+        "Engineered a modern, responsive developer portfolio built from the ground up with React, Vite, Tailwind CSS, Framer Motion, Matter.js, and Lenis smooth scrolling. Includes a custom preloader, scroll-synced floating navbar, interactive physics skill playground, and detailed experience & project case studies.",
+      challenge:
+        "Creating a web experience that stands out from standard templates while maintaining fluid 60fps scroll animations, physics simulations, and responsive layout transitions.",
+      solution:
+        "Built a modular React + Vite application powered by Lenis inertia scrolling, Framer Motion viewport reveals, Matter.js physics engine, and custom emerald glassmorphism components.",
       role: "Full-Stack Developer",
-      industry: "Technology",
-      techStack: ["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
-      liveUrl: "https://your-project.com",
+      techStack: ["React", "Vite", "Tailwind CSS", "Framer Motion", "Lenis", "Matter.js"],
+      liveUrl: "#",
       githubUrl: "https://github.com/mohammad29mk"
     }
-    */
   ]
 };
