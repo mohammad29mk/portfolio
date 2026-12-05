@@ -12,6 +12,8 @@
   <meta name="description"
     content="Mohammad Maknojia is a passionate MERN Stack Developer from Gujarat, India specializing in Node.js, Express.js, React, and Next.js. Explore featured projects, tech stack, and case studies." />
   <meta name="author" content="Mohammad Maknojia" />
+  <meta name="application-name" content="Mohammad Maknojia" />
+  <meta name="apple-mobile-web-app-title" content="Mohammad Maknojia" />
   <meta name="keywords"
     content="Mohammad Maknojia, Maknojia Mohammad, MERN Stack Developer, Node.js Developer, Express.js Developer, React Developer, Full Stack Developer, Gujarat India, Portfolio" />
   <meta name="google-site-verification" content="4FrRx-ywOTZdoCLD5YKXO3pqPgwa5eVhFbLuLjcMtAQ" />
@@ -38,15 +40,32 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Mohammad Maknojia",
-    "alternateName": "MM Portfolio",
-    "url": "https://mohammadmaknojia.vercel.app/"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://mohammadmaknojia.vercel.app/#website",
+        "name": "Mohammad Maknojia",
+        "alternateName": ["Mohammad Maknojia Portfolio", "MM Portfolio"],
+        "url": "https://mohammadmaknojia.vercel.app/"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://mohammadmaknojia.vercel.app/#person",
+        "name": "Mohammad Maknojia",
+        "url": "https://mohammadmaknojia.vercel.app/",
+        "jobTitle": "MERN Stack Developer",
+        "sameAs": [
+          "https://github.com/mohammad29mk",
+          "https://www.linkedin.com/in/tech-mohammad-458716452/"
+        ]
+      }
+    ]
   }
   </script>
 

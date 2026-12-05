@@ -156,7 +156,7 @@ const Navbar = ({ isCaseStudyPage = false, onNavigateHome }) => {
           >
             <img
               src="/mohammad-logo-white.png"
-              alt="Mohammad Maknojiya"
+              alt="Mohammad Maknojia"
               className="h-8 sm:h-9 md:h-10 lg:h-[42px] w-auto object-contain transition-all duration-300 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]"
             />
           </a>
