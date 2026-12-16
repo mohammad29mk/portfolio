@@ -153,6 +153,86 @@ export const portfolioData = {
   // Real production projects will be added here by Mohammad
   projects: [
     {
+      id: "electronics-ecommerce",
+      title: "Electronics E-Commerce",
+      subTitle: "Croma-Style Electronics Store • React, Express.js, Mongoose & MySQL",
+      category: "Electronics E-Commerce Platform",
+      appTypes: ["Web App", "Full Stack Store"],
+      industry: "Electronics & Retail Tech",
+      location: "Gujarat, India",
+      image: "/projects/electronics-home.jpg",
+      gallery: [
+        "/projects/electronics-home.jpg",
+        "/projects/electronics-deals.jpg",
+        "/projects/electronics-tvs.jpg",
+        "/projects/electronics-product.jpg",
+        "/projects/electronics-tablets.jpg"
+      ],
+      tags: ["React", "Express.js", "Mongoose", "MySQL", "React Router"],
+      badges: ["Full Stack", "MERN + MySQL"],
+      description:
+        "A dark-themed electronics e-commerce platform inspired by Croma — built with React 19, Vite, React Router, and an Express 5 backend powered by Mongoose, MySQL, Axios, and Multer image uploads.",
+      fullDescription:
+        "Built a full-stack electronics e-commerce platform featuring category carousels across Mobiles, TVs, Laptops, Appliances, and Wearables, bank & EMI offer banners, brand and display-type filters, and product detail views with color/storage selectors. The client runs on React 19, Vite, React Router DOM, Axios, React Icons, and Font Awesome, connected to an Express 5 REST backend using Mongoose (MongoDB), MySQL, CORS, and Multer for media uploads.",
+      challenge:
+        "Handling multi-category electronics catalogs, dynamic product detail routing, image uploads, and smooth client-server API synchronization across both MongoDB and MySQL data models.",
+      solution:
+        "Built a fast React 19 + Vite SPA with React Router and Axios consuming a modular Express 5 backend with Mongoose, MySQL, CORS middleware, and Multer file upload pipelines.",
+      role: "Full-Stack Developer",
+      techStack: [
+        "React 19",
+        "Vite",
+        "React Router",
+        "Express.js",
+        "MongoDB (Mongoose)",
+        "MySQL",
+        "Axios",
+        "Multer"
+      ],
+      liveUrl: "#",
+      githubUrl: "https://github.com/mohammad29mk"
+    },
+    {
+      id: "exclusive-ecommerce",
+      title: "Exclusive E-Commerce",
+      subTitle: "Full Stack E-Commerce • Express.js, Prisma ORM, MySQL/MariaDB & Razorpay",
+      category: "E-Commerce Platform",
+      appTypes: ["Web App", "Payment Gateway"],
+      industry: "Retail & Electronics Tech",
+      location: "Gujarat, India",
+      image: "/projects/exclusive-home.jpg",
+      gallery: [
+        "/projects/exclusive-home.jpg",
+        "/projects/exclusive-products.jpg",
+        "/projects/exclusive-product-detail.png",
+        "/projects/exclusive-cart.png",
+        "/projects/exclusive-checkout.png"
+      ],
+      tags: ["React", "Express.js", "Prisma ORM", "MySQL / MariaDB", "Razorpay"],
+      badges: ["Full Stack", "Razorpay API"],
+      description:
+        "A full-stack e-commerce storefront featuring flash sales, category browsing, variant selection, dynamic cart & coupon support, and an Express 5 + Prisma ORM + MySQL/MariaDB backend with Razorpay payments.",
+      fullDescription:
+        "Built a full-stack e-commerce platform with a modern storefront, flash sales countdown, product discovery grids, detailed product pages with variant selectors, live cart and coupon calculations, and billing checkout. Powered on the backend by Express 5, Prisma ORM with the MariaDB/MySQL adapter, Bcrypt & JWT authentication, Zod schema validation, Multer image uploads, and Razorpay payment gateway integration.",
+      challenge:
+        "Designing a reliable multi-step shopping workflow with real-time cart/coupon calculations, product media uploads, secure authentication, and verified Razorpay order processing.",
+      solution:
+        "Engineered a modular Express 5 REST backend backed by Prisma ORM and MySQL/MariaDB, using Zod for request validation, Bcrypt + JWT for authentication, Multer for product uploads, and Razorpay for secure checkout.",
+      role: "Full-Stack Developer",
+      techStack: [
+        "React",
+        "Express.js",
+        "Prisma ORM",
+        "MySQL / MariaDB",
+        "Razorpay API",
+        "JWT & Bcrypt",
+        "Zod",
+        "Multer"
+      ],
+      liveUrl: "#",
+      githubUrl: "https://github.com/mohammad29mk"
+    },
+    {
       id: "personal-portfolio",
       title: "Personal Portfolio",
       subTitle: "Creative Portfolio • React, Tailwind CSS, Framer Motion & Lenis",

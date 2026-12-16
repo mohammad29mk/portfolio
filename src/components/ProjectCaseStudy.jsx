@@ -71,7 +71,7 @@ const ProjectCaseStudy = ({
   const masonryColsClass =
     gallery.length <= 2
       ? "columns-1 sm:columns-2"
-      : gallery.length === 3
+      : gallery.length <= 6
       ? "columns-1 sm:columns-2 lg:columns-3"
       : "columns-1 sm:columns-2 md:columns-3 lg:columns-4";
 

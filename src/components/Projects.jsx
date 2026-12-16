@@ -8,39 +8,24 @@ const normalizeAngle = (deg) => (((deg % 360) + 540) % 360) - 180;
 const Projects = ({ onOpenProject }) => {
   const { projects = [], personal } = portfolioData;
   const [rotation, setRotation] = useState(0);
-  const [isMobile, setIsMobile] = useState(true);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? !window.matchMedia("(min-width: 1024px)").matches : false
+  );
   const wheelRef = useRef(null);
 
-  // Fill at least 6 orbital slots so the circular showcase stays balanced
-  const minSlots = 6;
-  const wheelItems =
-    projects.length === 0
-      ? []
-      : projects.length >= minSlots
-      ? projects.map((project, idx) => ({
-          project,
-          cardImage: project.image,
-          slotIndex: idx
-        }))
-      : Array.from({ length: minSlots }, (_, idx) => {
-          const project = projects[idx % projects.length];
-          const gallery = project.gallery || [];
-          const cardImage =
-            projects.length === 1 && gallery.length > 0
-              ? gallery[idx % gallery.length]
-              : project.image;
-          return {
-            project,
-            cardImage,
-            slotIndex: idx
-          };
-        });
+  // Render each project once (no duplicates), spaced evenly around a full 360° ring
+  const wheelItems = projects.map((project, idx) => ({
+    project,
+    cardImage: project.image,
+    slotIndex: idx
+  }));
 
   const totalItems = wheelItems.length || 1;
   const angleStep = 360 / totalItems;
+  const targetAngle = isMobile ? 90 : 0;
 
-  const rawAngle = useMotionValue(0);
-  const smoothAngle = useSpring(rawAngle, { stiffness: 50, damping: 15 });
+  const rawAngle = useMotionValue(targetAngle);
+  const smoothAngle = useSpring(rawAngle, { stiffness: 55, damping: 16 });
 
   useMotionValueEvent(smoothAngle, "change", (latest) => {
     setRotation(latest);
@@ -55,7 +40,17 @@ const Projects = ({ onOpenProject }) => {
     return () => window.removeEventListener("resize", updateBreakpoint);
   }, []);
 
-  // Mouse wheel & touch drag rotation inside the orbital area
+  // Keep front focus aligned when switching between mobile (90°) and desktop (0°)
+  const prevTargetRef = useRef(targetAngle);
+  useEffect(() => {
+    if (prevTargetRef.current !== targetAngle) {
+      const delta = targetAngle - prevTargetRef.current;
+      rawAngle.set(rawAngle.get() + delta);
+      prevTargetRef.current = targetAngle;
+    }
+  }, [targetAngle, rawAngle]);
+
+  // Mouse wheel & touch drag for continuous 360° orbital rotation
   useEffect(() => {
     const el = wheelRef.current;
     if (!el) return;
@@ -63,7 +58,7 @@ const Projects = ({ onOpenProject }) => {
     const handleWheel = (e) => {
       e.preventDefault();
       e.stopPropagation();
-      rawAngle.set(rawAngle.get() - 0.1 * e.deltaY);
+      rawAngle.set(rawAngle.get() - 0.16 * e.deltaY);
     };
 
     let lastY = 0;
@@ -80,7 +75,7 @@ const Projects = ({ onOpenProject }) => {
       const dy = e.touches[0].clientY - lastY;
       const dx = e.touches[0].clientX - lastX;
       const delta = Math.abs(dx) > Math.abs(dy) ? -dx : dy;
-      rawAngle.set(rawAngle.get() + 0.4 * delta);
+      rawAngle.set(rawAngle.get() + 0.45 * delta);
       lastY = e.touches[0].clientY;
       lastX = e.touches[0].clientX;
     };
@@ -95,8 +90,6 @@ const Projects = ({ onOpenProject }) => {
       el.removeEventListener("touchmove", handleTouchMove);
     };
   }, [rawAngle]);
-
-  const targetAngle = isMobile ? 90 : 0;
 
   // Determine which orbital card is closest to the front focus angle
   let minDistance = Infinity;
@@ -119,8 +112,7 @@ const Projects = ({ onOpenProject }) => {
   };
 
   const stepWheel = (direction) => {
-    const nextIdx = (activeSlotIdx + direction + totalItems) % totalItems;
-    focusSlot(nextIdx);
+    rawAngle.set(rawAngle.get() - direction * angleStep);
   };
 
   return (
@@ -131,7 +123,7 @@ const Projects = ({ onOpenProject }) => {
       {/* Subtle Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[380px] bg-[var(--color-accent)]/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="w-full max-w-[1440px] mx-auto flex flex-col py-20 md:py-28 px-6 md:px-12 lg:px-20 relative z-10">
+      <div className="w-full max-w-[1440px] mx-auto flex flex-col pt-20 md:pt-28 px-6 md:px-12 lg:px-20 relative z-10">
         {/* Section Eyebrow */}
         <div className="flex items-center gap-4 mb-6 relative z-50">
           <div className="accent-line" />
@@ -157,24 +149,26 @@ const Projects = ({ onOpenProject }) => {
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
+      </div>
 
+      <div className="w-full relative z-10 pb-20 md:pb-28">
         {activeProject ? (
-          <div className="flex flex-col lg:flex-row gap-6 lg:gap-20 relative min-h-[520px] lg:min-h-[720px] mt-10 lg:mt-20">
-            {/* Left: Circular Orbital Wheel */}
+          <div className="w-full flex flex-col lg:flex-row gap-8 lg:gap-12 relative min-h-[500px] lg:min-h-[640px] mt-10 lg:mt-14 items-center">
+            {/* Left: 360° Rotating Wheel flush to the left viewport edge (180° semicircle visible) */}
             <div
               ref={wheelRef}
               data-lenis-prevent="true"
-              className="w-full lg:w-[45%] relative h-[280px] lg:h-[620px] cursor-ns-resize overflow-visible shrink-0 [--card-radius:140px] [--push:0] lg:[--card-radius:250px] lg:[--push:1.5]"
+              className="w-full lg:w-[46%] relative h-[280px] sm:h-[320px] lg:h-[620px] cursor-ns-resize overflow-visible shrink-0 [--card-radius:135px] sm:[--card-radius:155px] lg:[--card-radius:230px] xl:[--card-radius:250px]"
             >
               <div className="absolute inset-0 z-10 [clip-path:polygon(-100%_0,200%_0,200%_200%,-100%_200%)] lg:[clip-path:none]">
-                {/* Orbital Ring Track */}
-                <div className="absolute rounded-full pointer-events-none w-[340px] h-[340px] top-0 left-1/2 -translate-x-1/2 -mt-[170px] lg:w-[500px] lg:h-[500px] lg:top-1/2 lg:left-0 lg:translate-x-0 lg:-translate-y-1/2 lg:mt-0 lg:-ml-[250px]">
+                {/* Orbital Ring Track (left-0 sits flush at viewport left edge on desktop) */}
+                <div className="absolute rounded-full pointer-events-none w-[270px] h-[270px] top-0 left-1/2 -translate-x-1/2 -mt-[135px] sm:w-[310px] sm:h-[310px] sm:-mt-[155px] lg:w-[460px] lg:h-[460px] lg:top-1/2 lg:left-0 lg:translate-x-0 lg:-translate-y-1/2 lg:mt-0 lg:-ml-[230px] xl:w-[500px] xl:h-[500px] xl:-ml-[250px]">
                   <div className="w-full h-full rounded-full border border-[var(--color-accent)]/20" />
                 </div>
 
                 {/* Rotating Orbital Cards */}
                 <div
-                  className="absolute rounded-full pointer-events-none transition-transform duration-300 ease-out flex items-center justify-center w-[340px] h-[340px] top-0 left-1/2 -translate-x-1/2 -mt-[170px] lg:w-[500px] lg:h-[500px] lg:top-1/2 lg:left-0 lg:translate-x-0 lg:-translate-y-1/2 lg:mt-0 lg:-ml-[250px]"
+                  className="absolute rounded-full pointer-events-none flex items-center justify-center w-[270px] h-[270px] top-0 left-1/2 -translate-x-1/2 -mt-[135px] sm:w-[310px] sm:h-[310px] sm:-mt-[155px] lg:w-[460px] lg:h-[460px] lg:top-1/2 lg:left-0 lg:translate-x-0 lg:-translate-y-1/2 lg:mt-0 lg:-ml-[230px] xl:w-[500px] xl:h-[500px] xl:-ml-[250px]"
                   style={{ transform: `rotate(${rotation}deg)` }}
                 >
                   {wheelItems.map((item, idx) => {
@@ -182,25 +176,25 @@ const Projects = ({ onOpenProject }) => {
                     const offsetFromFocus = normalizeAngle(
                       cardAngle + rotation - targetAngle
                     );
-                    const isActive = Math.abs(offsetFromFocus) < angleStep / 2;
+                    const absOffset = Math.abs(offsetFromFocus);
+                    const isActive = absOffset < angleStep / 2;
+                    const isHiddenBack = absOffset > 125;
                     const zOrder = isActive
                       ? 50
                       : 30 -
-                        Math.min(
-                          Math.abs(activeSlotIdx - idx),
-                          totalItems - Math.abs(activeSlotIdx - idx)
-                        );
+                      Math.min(
+                        Math.abs(activeSlotIdx - idx),
+                        totalItems - Math.abs(activeSlotIdx - idx)
+                      );
 
                     return (
                       <div
-                        key={`${item.project.id}-${idx}`}
-                        className="absolute top-1/2 left-1/2 transition-all duration-500 ease-out pointer-events-auto"
+                        key={item.project.id}
+                        className={`absolute top-1/2 left-1/2 transition-opacity duration-300 ${isHiddenBack ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"
+                          }`}
                         style={{
-                          transform: `translate(-50%, -50%) rotate(${cardAngle}deg) translateX(calc(var(--card-radius) + ${Math.abs(
-                            offsetFromFocus
-                          )}px * var(--push))) rotate(${
-                            -cardAngle - rotation + 0.6 * offsetFromFocus
-                          }deg)`,
+                          transform: `translate(-50%, -50%) rotate(${cardAngle}deg) translateX(var(--card-radius)) rotate(${-cardAngle - rotation + 0.18 * offsetFromFocus
+                            }deg)`,
                           zIndex: zOrder
                         }}
                       >
@@ -209,19 +203,17 @@ const Projects = ({ onOpenProject }) => {
                           onClick={() =>
                             isActive ? onOpenProject?.(item.project) : focusSlot(idx)
                           }
-                          className={`relative block w-[140px] sm:w-[190px] lg:w-[320px] transition-all duration-500 rounded-2xl overflow-hidden cursor-pointer shadow-2xl text-left ${
-                            isActive
-                              ? "scale-110 border-2 border-[var(--color-accent)] opacity-100 shadow-[0_0_30px_rgba(0,229,153,0.28)]"
-                              : "scale-90 border border-white/10 opacity-90 hover:scale-95"
-                          }`}
+                          className={`relative block w-[155px] sm:w-[185px] lg:w-[245px] xl:w-[275px] transition-all duration-500 rounded-2xl overflow-hidden cursor-pointer shadow-2xl text-left ${isActive
+                            ? "scale-110 border-2 border-[var(--color-accent)] opacity-100 shadow-[0_0_32px_rgba(0,229,153,0.3)]"
+                            : "scale-90 border border-white/10 opacity-85 hover:opacity-100 hover:scale-95"
+                            }`}
                           style={{ aspectRatio: "16/10" }}
                         >
                           <img
                             src={item.cardImage}
                             alt={item.project.title}
-                            className={`w-full h-full object-cover object-top transition-opacity duration-300 ${
-                              isActive ? "opacity-100" : "opacity-80 hover:opacity-100"
-                            }`}
+                            className={`w-full h-full object-cover object-top transition-opacity duration-300 ${isActive ? "opacity-100" : "opacity-80 hover:opacity-100"
+                              }`}
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
                           <h4 className="absolute bottom-2.5 left-3 right-3 text-white font-bold text-xs sm:text-sm leading-tight truncate">
@@ -236,7 +228,7 @@ const Projects = ({ onOpenProject }) => {
             </div>
 
             {/* Right: Active Project Details */}
-            <div className="w-full flex-1 flex flex-col justify-center pb-12 lg:pb-20 min-w-0">
+            <div className="w-full flex-1 flex flex-col justify-center px-6 md:px-12 lg:pl-4 lg:pr-20 pb-8 lg:pb-12 min-w-0">
               <div key={`${activeProject.id}-${activeSlotIdx}`} className="flex flex-col">
                 {/* App Type Pills */}
                 {activeProject.appTypes && activeProject.appTypes.length > 0 && (
@@ -308,24 +300,26 @@ const Projects = ({ onOpenProject }) => {
                   )}
 
                   {/* Quick Prev / Next Orbital Controls */}
-                  <div className="flex items-center gap-2 ml-auto sm:ml-2">
-                    <button
-                      type="button"
-                      onClick={() => stepWheel(-1)}
-                      className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent)]/10 transition-all cursor-pointer"
-                      aria-label="Previous showcase slide"
-                    >
-                      <ChevronLeft size={18} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => stepWheel(1)}
-                      className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent)]/10 transition-all cursor-pointer"
-                      aria-label="Next showcase slide"
-                    >
-                      <ChevronRight size={18} />
-                    </button>
-                  </div>
+                  {totalItems > 1 && (
+                    <div className="flex items-center gap-2 ml-auto sm:ml-2">
+                      <button
+                        type="button"
+                        onClick={() => stepWheel(-1)}
+                        className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent)]/10 transition-all cursor-pointer"
+                        aria-label="Previous project"
+                      >
+                        <ChevronLeft size={18} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => stepWheel(1)}
+                        className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent)]/10 transition-all cursor-pointer"
+                        aria-label="Next project"
+                      >
+                        <ChevronRight size={18} />
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
