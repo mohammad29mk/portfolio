@@ -85,7 +85,17 @@ export const portfolioData = {
     { id: "postman", name: "Postman", icon: "https://cdn.simpleicons.org/postman", color: "#FF6C37", size: 100 },
     { id: "vscode", name: "VS Code", icon: "https://upload.wikimedia.org/wikipedia/commons/9/9a/Visual_Studio_Code_1.35_icon.svg", color: "#007ACC", size: 100 },
     { id: "vite", name: "Vite", icon: "https://cdn.simpleicons.org/vite", color: "#646CFF", size: 95 },
-    { id: "razorpay", name: "Razorpay", icon: "https://razorpay.com/assets/razorpay-glyph.svg", color: "#0288D1", size: 105 }
+    { id: "razorpay", name: "Razorpay", icon: "https://razorpay.com/assets/razorpay-glyph.svg", color: "#0288D1", size: 105 },
+    { id: "framer-motion", name: "Framer Motion", icon: "https://cdn.simpleicons.org/framer/white", color: "#ffffff", size: 95 },
+    { id: "lenis", name: "Lenis", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300E599' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12c2.5-4.5 5.5-4.5 8 0s5.5 4.5 8 0'/%3E%3Cpath d='M3 17c2.5-4.5 5.5-4.5 8 0s5.5 4.5 8 0'/%3E%3C/svg%3E", color: "#00E599", size: 88 },
+    { id: "matterjs", name: "Matter.js", icon: "https://cdn.simpleicons.org/matterdotjs/white", color: "#ffffff", size: 92 },
+    { id: "react-router", name: "React Router", icon: "https://cdn.simpleicons.org/reactrouter", color: "#CA4245", size: 95 },
+    { id: "mongoose", name: "Mongoose", icon: "https://cdn.simpleicons.org/mongoose/F04D35", color: "#F04D35", size: 92 },
+    { id: "mariadb", name: "MariaDB", icon: "https://cdn.simpleicons.org/mariadb/00A8E8", color: "#00A8E8", size: 92 },
+    { id: "axios", name: "Axios", icon: "https://cdn.simpleicons.org/axios/8541FF", color: "#8541FF", size: 90 },
+    { id: "multer", name: "Multer", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F59E0B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='17 8 12 3 7 8'/%3E%3Cline x1='12' y1='3' x2='12' y2='15'/%3E%3C/svg%3E", color: "#F59E0B", size: 88 },
+    { id: "bcrypt", name: "Bcrypt", icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338BDF8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E", color: "#38BDF8", size: 88 },
+    { id: "zod", name: "Zod", icon: "https://cdn.simpleicons.org/zod/408AFF", color: "#408AFF", size: 88 }
   ],
 
   experiences: [

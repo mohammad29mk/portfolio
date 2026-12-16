@@ -18,9 +18,9 @@ import { portfolioData } from "../data/portfolioData";
 
 // Categorize skills for filter pills & grid view
 const SKILL_CATEGORIES = {
-  frontend: ["react", "nextjs", "javascript", "tailwindcss", "html5", "css3"],
-  backend: ["nodejs", "express", "jwt", "prisma"],
-  database: ["mysql", "mongodb", "postgresql"],
+  frontend: ["react", "nextjs", "javascript", "tailwindcss", "html5", "css3", "framer-motion", "lenis", "matterjs", "react-router"],
+  backend: ["nodejs", "express", "jwt", "prisma", "axios", "multer", "bcrypt", "zod"],
+  database: ["mysql", "mongodb", "postgresql", "mongoose", "mariadb"],
   tools: ["git", "github", "postman", "vscode", "vite", "razorpay"]
 };
 
@@ -466,32 +466,22 @@ const SkillsPhysics = () => {
                       </div>
                     )}
 
-                    {/* Skill Icon Card */}
-                    <div
-                      className={`w-full h-full rounded-2xl bg-white/[0.05] border backdrop-blur-md p-3.5 flex flex-col items-center justify-center shadow-lg transition-all duration-300 pointer-events-none ${
-                        isHovered
-                          ? "scale-115 shadow-[0_0_25px_rgba(0,229,153,0.35)]"
-                          : isCatMatched && activeCategory !== "all"
-                          ? "border-[var(--color-accent)]/60 shadow-[0_0_15px_rgba(0,229,153,0.25)]"
-                          : "border-white/10"
+                    {/* Skill Icon Only */}
+                    <img
+                      src={skill.icon}
+                      alt={skill.name}
+                      className={`w-full h-full object-contain pointer-events-none select-none transition-transform duration-300 ${
+                        isHovered ? "scale-115" : ""
                       }`}
                       style={{
-                        borderColor: isHovered ? (skill.color || "var(--color-accent)") : undefined,
-                        boxShadow: isHovered
-                          ? `0 0 25px ${skill.color ? `${skill.color}55` : "rgba(0,229,153,0.35)"}`
-                          : "0 8px 25px rgba(0,0,0,0.4)"
+                        filter: isHovered
+                          ? `drop-shadow(0 0 18px ${skill.color || "rgba(0,229,153,0.65)"})`
+                          : isCatMatched && activeCategory !== "all"
+                          ? "drop-shadow(0 0 12px rgba(0,229,153,0.45))"
+                          : "drop-shadow(0 6px 12px rgba(0,0,0,0.5))"
                       }}
-                    >
-                      <img
-                        src={skill.icon}
-                        alt={skill.name}
-                        className="w-[65%] h-[65%] object-contain pointer-events-none select-none drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]"
-                        draggable="false"
-                      />
-                      <span className="text-[10px] font-mono text-gray-300 font-medium truncate max-w-full mt-1 opacity-80">
-                        {skill.name}
-                      </span>
-                    </div>
+                      draggable="false"
+                    />
                   </div>
                 );
               })}
